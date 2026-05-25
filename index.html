@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScoreAI - Livescore & Pronos VIP</title>
+    <script src="https://tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cloudflare.com">
+</head>
+<body class="bg-gray-900 text-white font-sans">
+
+    <!-- Navbar -->
+    <nav class="bg-gray-800 border-b border-gray-700 p-4 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-bolt text-green-500 text-2xl"></i>
+                <span class="text-xl font-bold tracking-wider text-green-500">SCORE<span class="text-white">AI</span></span>
+            </div>
+            <!-- Infos Abonné Nav -->
+            <div class="flex items-center space-x-4">
+                <span class="text-xs bg-gray-700 px-3 py-1 rounded text-gray-300">ID: <span id="nav-user-id" class="font-bold text-green-400">...</span></span>
+                <span class="bg-gray-700 px-3 py-1 rounded text-xs text-yellow-400"><i class="fa-solid fa-coins"></i> <span id="user-coins">100</span> Pièces</span>
+                <button onclick="openCart()" class="relative p-2 bg-gray-700 rounded-full hover:bg-gray-600">
+                    <i class="fa-solid fa-shopping-cart"></i>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Statut VIP Flash -->
+    <div id="vip-status-bar" class="bg-red-600 text-center text-xs py-1.5 font-bold tracking-wide">
+        🛑 COMPTE STANDARD (PRONOS VIP VERROUILLÉS)
+    </div>
+
+    <!-- Main Content -->
+    <main class="container mx-auto my-6 p-4 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Colonne Gauche & Centre (Matchs et Pronos) -->
+        <div class="lg:col-span-2 space-y-6">
+            
+            <!-- Section Matchs Réels -->
+            <section class="bg-gray-800 p-4 rounded-xl shadow-lg border border-gray-700">
+                <h2 class="text-lg font-bold mb-4 flex items-center text-red-500">
+                    <span class="w-2 h-2 bg-red-500 rounded-full mr-2 animate-pulse"></span> Matchs du 25 Mai 2026
+                </h2>
+                <div class="space-y-3" id="live-matches-container">
+                    <div class="text-center p-4 text-xs text-gray-400">Connexion aux serveurs de football...</div>
+                </div>
+            </section>
+
+            <!-- Section Analyses IA Hors-Jeux -->
+            <section class="bg-gray-800 p-4 rounded-xl shadow-lg border border-gray-700">
+                <h2 class="text-lg font-bold mb-4 text-green-400 flex items-center">
+                    <i class="fa-solid fa-robot mr-2"></i> Algorithme IA : Total Hors-Jeux (SmartBet)
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="ia-predictions-container">
+                    <!-- Généré dynamiquement -->
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Colonne Droite (Boutique, Parrainage, Jeux) -->
+        <div class="space-y-6">
+            
+            <!-- Section Tarifs Abonnements -->
+            <section class="bg-gradient-to-br from-gray-800 to-yellow-950/30 p-4 rounded-xl shadow-lg border border-yellow-500/30">
+                <h2 class="text-lg font-bold mb-4 text-yellow-400 flex items-center">
+                    <i class="fa-solid fa-crown mr-2"></i> Tarifs Abonnements VIP
+                </h2>
+                <div class="space-y-3">
+                    <div class="bg-gray-900/60 p-3 rounded-lg flex justify-between items-center border border-gray-700">
+                        <div>
+                            <p class="font-bold text-sm text-yellow-400">Abonnement 2 Semaines</p>
+                            <p class="text-xs text-gray-400">Accès illimité aux pronos IA</p>
+                        </div>
+                        <button onclick="addToCart('Abonnement 2 Semaines', 5000)" class="bg-yellow-500 hover:bg-yellow-600 text-gray-900 text-xs font-bold px-3 py-2 rounded transition">5 000 F</button>
+                    </div>
+                    <div class="bg-gray-900/60 p-3 rounded-lg flex justify-between items-center border border-gray-700">
+                        <div>
+                            <p class="font-bold text-sm text-yellow-400">Abonnement 1 Mois</p>
+                            <p class="text-xs text-gray-400">Meilleure rentabilité</p>
+                        </div>
+                        <button onclick="addToCart('Abonnement 1 Mois', 10000)" class="bg-yellow-500 hover:bg-yellow-600 text-gray-900 text-xs font-bold px-3 py-2 rounded transition">10 000 F</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rechargement direct de pièces -->
+            <section class="bg-gray-800 p-4 rounded-xl shadow-lg border border-gray-700">
+                <h2 class="text-md font-bold mb-3 text-emerald-400 flex items-center">
+                    <i class="fa-solid fa-coins mr-2"></i> Acheter des Pièces (100 Pièces = 1 000 F)
+                </h2>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="addToCart('Pack 100 Pièces', 1000)" class="bg-gray-700 hover:bg-gray-650 text-xs p-2 rounded border border-gray-600">🪙 100 Pièces / 1 000 F</button>
+                    <button onclick="addToCart('Pack 1000 Pièces', 10000)" class="bg-gray-700 hover:bg-gray-650 text-xs p-2 rounded border border-gray-600">🪙 1 000 Pièces / 10 000 F</button>
+                </div>
+            </section>
+
+            <!-- Section Parrainage -->
+            <section class="bg-gray-800 p-4 rounded-xl shadow-lg border border-gray-700">
+                <h2 class="text-lg font-bold mb-2 text-blue-400 flex items-center">
+                    <i class="fa-solid fa-share-nodes mr-2"></i> Parrainage (200 F / Filleul)
+                </h2>
+                <p class="text-xs text-gray-400 mb-3">Gagnez 20 pièces (valeur 200 F) à chaque fois qu'un ami s'inscrit avec votre lien.</p>
+                <div class="flex">
+                    <input type="text" id="ref-link" readonly value="" class="bg-gray-900 border border-gray-700 text-xs rounded-l p-2 w-full text-gray-400 focus:outline-none">
+                    <button onclick="copyRef()" class="bg-blue-600 hover:bg-blue-700 text-xs font-bold px-3 rounded-r transition">Copier</button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Zone Administration Secrète Intégrée -->
+    <footer class="bg-gray-950 p-6 mt-12 border-t border-gray-800">
+        <div class="container mx-auto max-w-xl">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-red-500 mb-3"><i class="fa-solid fa-lock-open mr-2"></i> Menu Admin Secrète (Gestionnaire d'Activation)</h3>
+            <div class="bg-gray-900 p-4 rounded-lg border border-gray-800 space-y-3">
+                <div>
+                    <label class="text-xs text-gray-400 block mb-1">Entrer l'ID de l'abonné à activer :</label>
+                    <input type="text" id="admin-user-id" class="w-full bg-gray-800 border border-gray-700 text-sm p-2 rounded focus:outline-none focus:border-red-500" placeholder="Ex: USER-4921">
+                </div>
+                <div class="flex space-x-2">
+                    <button onclick="adminAction('vip')" class="flex-1 bg-yellow-500 hover:bg-yellow-600 text-gray-950 font-bold text-xs py-2 rounded transition">Passer VIP</button>
+                    <button onclick="adminAction('pieces')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2 rounded transition">+1 000 Pièces</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Panier / Validation commande -->
+    <div id="cart-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 w-full max-w-md shadow-2xl">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-yellow-400"><i class="fa-solid fa-receipt mr-2"></i> Finaliser votre Demande</h3>
+                <button onclick="closeCart()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            
+            <div id="cart-items" class="space-y-2 mb-4"></div>
+            
+            <div class="border-t border-gray-700 pt-3 flex justify-between items-center mb-4">
+                <span class="font-bold text-sm">Total à payer :</span>
+                <span id="cart-total" class="text-xl font-bold text-green-400">0 F CFA</span>
+            </div>
+
+            <!-- Instructions de paiement CI -->
+            <div class="bg-gray-900 p-3 rounded-lg border border-yellow-500/30 text-xs space-y-2 mb-4">
+                <p class="text-yellow-400 font-bold uppercase"><i class="fa-solid fa-mobile-screen mr-1"></i> Procédure de rechargement :</p>
+                <p class="text-gray-300">1. Effectuez le dépôt de <span id="instructions-total" class="font-bold text-white">0 F</span> au numéro ci-dessous :</p>
+                <p class="text-md font-mono font-bold text-center bg-gray-800 py-1.5 rounded tracking-wider text-green-400">225 01 00 96 78 75</p>
+                <p class="text-[11px] text-gray-400 italic">Accepte : Wave, Orange Money, MTN.</p>
+                <p class="text-gray-300">2. Cliquez sur le bouton ci-dessous pour transmettre votre **ID Client** à l'administrateur pour validation.</p>
+            </div>
+
